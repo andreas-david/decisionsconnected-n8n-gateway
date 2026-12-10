@@ -1,0 +1,118 @@
+{
+  "name": "Gate a deployment by a decision",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "2",
+      "name": "Decision Gateway",
+      "type": "n8n-nodes-decisionsconnected.decisionGateway",
+      "typeVersion": 1,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "operation": "route",
+        "decision": {
+          "__rl": true,
+          "mode": "list",
+          "value": "{\"k\":\"\",\"o\":[[\"a\",\"Option 1\"],[\"b\",\"Option 2\"]]}",
+          "cachedResultName": "Pick your decision here"
+        },
+        "optionOutputs": "route"
+      },
+      "credentials": {
+        "decisionsConnectedApi": {
+          "id": "",
+          "name": "DecisionsConnected API"
+        }
+      }
+    },
+    {
+      "id": "3",
+      "name": "Decision made or open",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        560,
+        -120
+      ],
+      "parameters": {},
+      "notes": "Connect the next steps here"
+    },
+    {
+      "id": "4",
+      "name": "Option 1 chosen",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        560,
+        40
+      ],
+      "parameters": {},
+      "notes": "Connect the next steps here"
+    },
+    {
+      "id": "5",
+      "name": "Option 2 chosen",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        560,
+        200
+      ],
+      "parameters": {},
+      "notes": "Connect the next steps here"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Decision Gateway",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decision Gateway": {
+      "main": [
+        [
+          {
+            "node": "Decision made or open",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Option 1 chosen",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Option 2 chosen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {},
+  "pinData": {}
+}
