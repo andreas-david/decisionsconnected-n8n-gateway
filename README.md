@@ -27,6 +27,8 @@ A node with one input and several outputs, built from a decision:
 2. The node gets one output **Decision** and **one output per option** of that decision.
 3. On every run it reads the current state of the decision.
 
+![Decision Gateway with the outputs Decision and one output per option; only the output of the chosen option sends an item](docs/gateway-outputs.png)
+
 | Output | What it sends |
 |---|---|
 | **Decision** | Always one item per input item, with the decision (`key`, `title`, `status`, `acceptedOption`, `needsReview`, `changeRequested`, `url`) and all `options` with `accepted` and `votes`. |
@@ -44,6 +46,8 @@ While a decision is open or in voting, no option is chosen: in *Route* none send
 **By key.** If you give the decision by key (or by expression), the node has only the **Decision** output.
 
 **Create Decision Draft.** The operation *Create Decision Draft* creates a draft with the title and options you give and then works like the gateway on that draft. The first run creates the draft, later runs find it again and create nothing twice. A person reviews, publishes and decides it in DecisionsConnected. Note that a test run in the editor creates the draft as well.
+
+![Decision Gateway set to Create Decision Draft with a title, a description and two options](docs/gateway-create-draft.png)
 
 ## DecisionsConnected node
 
